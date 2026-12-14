@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>consultorio Medico-poo na web</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+    <h1>colsultorio Medico(html + css + javascript + )</h1> 
+    <div classe = "grid-2">
+        <!-- 1. Marcar consulta -->
+    <div class="card">
+        <h2>1. Marca Consulta</h2>
+        <form id="formConsulta">
+
+        <label for="selectMedico">Medico Responsável</label>
+        <select id="selectMedico" required></select>
+
+        
+        <label for= "selectPaciente">Paciente</label>
+        <select id="selectPaciente" required></select>
+
+        <label for= "dataConsulta">Data e Hora</label>
+        <input type="datetime-local" id="dataConsuta" required/>
+
+        
+        <label for="valor ConsultaPix">Valor da Consulta via Pix(R$ - 0 para isento)</label>
+        <input type="number" id="ValorconsultaPix" step="0.01" min="0" value="2500.00"/>
+
+        <button type="submit">Agendar Consulta</button>
+        </form>
+        </div>
+
+        <!--2. Rgistrar Atendimento e  solicitar Exame-->
+    <div class="card">
+
+    <h2>2. Atendimento e Exame </h2>
+
+    <form id ="form Ateendimento">
+
+    <label for ="observacões">Observações Clinica</label>
+    <textarea id ="observacões" rows="2" placeholder="Sintomas ou notas do atendimento"></textarea>
+    <button type="submit" class="btn-secundario">salvar Atendimento</button>
+    </form>
+    
+    <hr class="divisor" />
+    <form id="formExame">
+
+    <label for="selectConsultaExame">Consulta Atendimento</label>
+    <select id="selectconsultaExame" required></select>
+    
+    <label for="nomeExame">nome do Exame</label>
+    <input type="text" id="nomeExame"placeholder="Eletrocardiograma" required/>
+
+    <label for="tipoExame">tipo de Exame</label>
+    <section id="tipoExame">
+
+        <option value="laboratorial">laboratorial</option>
+        <option value="imagem">imagem</option>
+        <option value="Grafico">Grafico</option>
+    </section>
+
+    <label for="dataExame">Data Agendada do Exame </label>
+    <input type="datetime-local"id="dataExame"required />
+    
+    <button type="submit">Marcar Exame</button>
+    </form>
+    </div>
+    </div>
+
+    <!--3. Lista de Consultas , Atendimento e Exame -->
+    <div class="card">
+        <h2>3. Consultas, Atendimento e Exame</h2>
+        <div id="listaConsultas"></div>
+    </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>    
